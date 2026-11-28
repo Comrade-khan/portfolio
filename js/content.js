@@ -1,0 +1,64 @@
+/* ==========================================================
+   content.js  -  THE ONLY FILE YOU NEED TO EDIT FOR YOUR TEXT
+   Change the words between the quotes "like this".
+   Keep the quotes and the commas. Save with Ctrl + S.
+   ========================================================== */
+
+const SITE = {
+
+  /* ---- Basic details ---- */
+  name: "[MUHAMMAD OMAN]",
+  role: "Full Stack Web Developer",
+  intro: "I build clean, reliable web applications with Python and Django, from the database to the screen.",
+
+  /* ---- About section ---- */
+  about: "I am a [your degree] student at Islamia University of Bahawalpur, Bahawalnagar Campus, preparing for a career as a full stack web developer. I am building my skills in Python and Django, and I add my best projects here as I complete them.",
+  education: {
+    title: "[Your degree], Islamia University, Bahawalnagar",
+    years: "8 semesters, expected graduation [year]"
+  },
+  learning: "Python, Django, databases, Git and GitHub",
+
+  /* ---- Your photo ----
+     1. Put your picture in the "images" folder, for example images/photo.jpg
+     2. Change the line below to: photo: "images/photo.jpg",   */
+  photo: "images/image.png",
+
+  /* ---- Skills (add or remove names, keep the commas) ---- */
+  skills: ["HTML", "CSS", "JavaScript", "Python", "Django", "SQL", "Git and GitHub"],
+
+  /* ---- Contact ---- */
+  email: "your@email.com",
+  links: [
+    { label: "GitHub",   url: "#" },
+    { label: "LinkedIn", url: "#" },
+    { label: "YouTube",  url: "#" }
+  ],
+
+  /* ---- Projects ----
+     To add a project: copy one whole block from { to }, put a comma after it,
+     and paste it below. The newest project can go first. */
+  projects: [
+    {
+      name: "[Project 1 name]",
+      description: "[What it does in one line.]",
+      tech: "[Tech used]",
+      demo: "#",   // link to the live website
+      code: "#"    // link to the GitHub repository
+    },
+    {
+      name: "[Project 2 name]",
+      description: "[What it does in one line.]",
+      tech: "[Tech used]",
+      demo: "#",
+      code: "#"
+    },
+    {
+      name: "[Project 3 name]",
+      description: "[What it does in one line.]",
+      tech: "[Tech used]",
+      demo: "#",
+      code: "#"
+    }
+  ]
+};
