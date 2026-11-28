@@ -39,24 +39,37 @@ function fillPage() {
       '<span class="skill-arrow" aria-hidden="true">&rarr;</span></li>';
   }).join('');
 
-  // Project cards
-  document.getElementById('rail').innerHTML = SITE.projects.map(function (p) {
-    return '<article class="card tilt">' +
-      '<div class="shot">[Screenshot]</div>' +
-      '<div class="body">' +
-        '<h3>' + p.name + '</h3>' +
-        '<p>' + p.description + '</p>' +
-        '<small>' + p.tech + '</small>' +
-        '<div class="links"><a href="' + p.demo + '">Live demo</a><a href="' + p.code + '">Source code</a></div>' +
-      '</div></article>';
+  // Projects: one row per project (a link is shown only if it is a real address)
+  function projectLink(url, label) {
+    if (!url || url === '#') { return ''; }
+    return '<a href="' + url + '" target="_blank" rel="noopener">' + label + ' &nearr;</a>';
+  }
+  document.getElementById('project-list').innerHTML = SITE.projects.map(function (p, i) {
+    const number = String(i + 1).padStart(2, '0');
+    // Screenshot: use p.image if you set one, otherwise show an empty frame
+    const shot = p.image
+      ? '<img src="' + p.image + '" alt="Screenshot of ' + p.name + '" loading="lazy">'
+      : '<span class="project-shot-empty">Screenshot coming soon</span>';
+    return '<li class="project">' +
+      '<span class="project-no">' + number + '</span>' +
+      '<div class="project-main">' +
+        '<h3 class="project-name">' + p.name + '</h3>' +
+        '<p class="project-desc">' + p.description + '</p>' +
+        '<span class="project-tech">' + p.tech + '</span>' +
+        '<span class="project-links">' + projectLink(p.demo, 'Live demo') + projectLink(p.code, 'Source code') + '</span>' +
+      '</div>' +
+      '<figure class="project-shot">' + shot + '</figure>' +
+      '</li>';
   }).join('');
 
   // Contact
   const mail = document.getElementById('email');
   mail.href = 'mailto:' + SITE.email;
   mail.textContent = SITE.email;
+  // Social links: a link is clickable only if it has a real address
   document.getElementById('social').innerHTML = SITE.links.map(function (l) {
-    return '<a href="' + l.url + '">' + l.label + '</a>';
+    if (!l.url || l.url === '#') { return '<li><span class="off">' + l.label + '</span></li>'; }
+    return '<li><a href="' + l.url + '" target="_blank" rel="noopener">' + l.label + ' &nearr;</a></li>';
   }).join('');
 }
 
@@ -119,23 +132,15 @@ function scrollEffects() {
   gsap.fromTo('.skills-head .rv', { opacity: 0, y: 24 },
     { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '.skills-head', start: 'top 80%' } });
 
-  // Projects slide sideways while you scroll down (computers only)
-  gsap.matchMedia().add('(min-width: 900px)', function () {
-    const rail = document.querySelector('.rail');
-    // Never use a negative distance on very wide screens.
-    const distance = function () {
-      return Math.max(0, rail.scrollWidth - window.innerWidth + 64);
-    };
-    gsap.to(rail, {
-      x: function () { return -distance(); },
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '.pin', start: 'top top',
-        end: function () { return '+=' + Math.max(1, distance()); },
-        pin: true, scrub: 1, invalidateOnRefresh: true
-      }
-    });
-  });
+  // Contact: note, email and links fade up together
+  gsap.fromTo('.contact .rv', { opacity: 0, y: 30 },
+    { opacity: 1, y: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.contact-title', start: 'top 85%' } });
+
+  // Projects: heading line fades up, rows rise in one after another
+  gsap.fromTo('.projects-head .rv', { opacity: 0, y: 24 },
+    { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '.projects-head', start: 'top 80%' } });
+  gsap.fromTo('.project', { opacity: 0, y: 28 },
+    { opacity: 1, y: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '.project-list', start: 'top 85%' } });
 }
 
 // 2c. Mouse effects: cursor, magnetic buttons, tilting cards
@@ -154,7 +159,7 @@ function mouseEffects() {
   addEventListener('mousemove', function (e) { cursorX(e.clientX); cursorY(e.clientY); });
 
   // Cursor grows over links and skill rows
-  document.querySelectorAll('a, .skill').forEach(function (el) {
+  document.querySelectorAll('a, .skill, .project').forEach(function (el) {
     el.addEventListener('mouseenter', function () { cursor.classList.add('big'); });
     el.addEventListener('mouseleave', function () { cursor.classList.remove('big'); });
   });
@@ -222,22 +227,31 @@ function loaderScreen() {
 
 
 /* ---------- PART 3: Start everything ---------- */
-fillPage();
 
-// The page content should still work if an animation CDN cannot load.
-// In that case, show everything without animations instead of leaving
-// the visitor stuck behind the intro screen.
-const hasAnimationLibraries =
-  typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+// Safety net: if anything goes wrong, show the page without animations
+// instead of leaving the visitor stuck behind the intro screen.
+function showPageWithoutAnimations(error) {
+  console.error('Portfolio animation problem:', error);
+  document.documentElement.classList.add('reduce');
+  const cursor = document.querySelector('.cursor');
+  if (cursor) { cursor.style.display = 'none'; }
+}
 
-if (reduce || !hasAnimationLibraries) {
-  if (!hasAnimationLibraries) {
-    document.documentElement.classList.add('reduce');
+try {
+  fillPage();
+
+  // The page content should still work if an animation CDN cannot load.
+  const hasAnimationLibraries =
+    typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+
+  if (reduce || !hasAnimationLibraries) {
+    showPageWithoutAnimations(reduce ? 'reduced motion is on' : 'GSAP did not load');
+  } else {
+    gsap.registerPlugin(ScrollTrigger);
+    loaderScreen();
+    scrollEffects();
+    mouseEffects();
   }
-  document.querySelector('.cursor').style.display = 'none';
-} else {
-  gsap.registerPlugin(ScrollTrigger);
-  loaderScreen();
-  scrollEffects();
-  mouseEffects();
+} catch (error) {
+  showPageWithoutAnimations(error);
 }
