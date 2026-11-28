@@ -1178,3 +1178,63 @@ section.block,
 @media (max-width: 700px) {
   .hero-label { margin-top: 48px; }
 }
+
+
+/* ==========================================================
+   HERO PANEL ("developer.py")
+   Fills the empty right side of the hero on wide screens.
+   Same thin offset frame as the About portrait.
+   ========================================================== */
+.hero-code { display: none; }
+
+@media (min-width: 1000px) {
+  .hero .role,
+  .hero .btns { grid-column: 2 / 8; }
+
+  .hero-code {
+    display: block;
+    position: relative;
+    grid-column: 8 / -1;
+    grid-row: 3 / 6;
+    align-self: center;
+    margin-top: 36px;
+    border: 1px solid var(--line);
+    background: rgba(17, 23, 28, .55);
+    font-family: ui-monospace, "Cascadia Mono", Consolas, "SFMono-Regular", monospace;
+  }
+  /* thin teal frame: only the right and bottom lines, outside the panel,
+     so it never crosses the text inside */
+  .hero-code::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: -14px;
+    bottom: -14px;
+    border: 1px solid rgba(140, 207, 190, .3);
+    border-top: 0;
+    border-left: 0;
+    pointer-events: none;
+  }
+  .hero-code-bar {
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--line);
+    color: var(--mute);
+    font-size: 11px;
+    letter-spacing: .16em;
+  }
+  .hero-code pre {
+    margin: 0;
+    padding: 22px 20px 24px;
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--mute);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .c-dim { color: var(--mute); }
+  .c-key { color: #C3CAC6; }
+  .c-str { color: var(--text); }
+  .c-num { color: var(--accent); }
+}

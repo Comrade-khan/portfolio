@@ -27,6 +27,18 @@ function fillPage() {
     photoBox.textContent = '[Your photo]';
   }
 
+  // Hero panel: a small "developer.py" made from your own details
+  function codeLine(key, value) {
+    return '  <span class="c-key">"' + key + '"</span>: ' + value + ',\n';
+  }
+  document.getElementById('hero-code').innerHTML =
+    '<span class="c-dim">developer = {</span>\n' +
+    codeLine('name', '<span class="c-str">"' + SITE.name + '"</span>') +
+    codeLine('role', '<span class="c-str">"' + SITE.role + '"</span>') +
+    codeLine('skills', '<span class="c-num">' + SITE.skills.length + '</span>') +
+    codeLine('available', '<span class="c-num">True</span>') +
+    '<span class="c-dim">}</span>';
+
   // Skills banner (the list is shown twice so the loop looks endless)
   const skillTags = SITE.skills.map(function (s) { return '<span>' + s + '</span>'; }).join('');
   document.getElementById('marquee').innerHTML = skillTags + skillTags;
