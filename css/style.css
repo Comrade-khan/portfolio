@@ -249,19 +249,6 @@ nav div a:hover::after {
   pointer-events: none;
 }
 
-.hero::after {
-  content: "01 / INTRODUCTION";
-
-  position: absolute;
-  right: 32px;
-  bottom: 44px;
-
-  color: rgba(154, 163, 159, .55);
-  font-size: 10px;
-  letter-spacing: .2em;
-}
-
-
 /* Availability label */
 
 .hero .status {
@@ -440,11 +427,6 @@ nav div a:hover::after {
   .hero .btns {
     flex-wrap: wrap;
     gap: 10px;
-  }
-
-  .hero::after {
-    right: 24px;
-    bottom: 40px;
   }
 
   .btn {
@@ -1185,4 +1167,14 @@ section.block,
 }
 .track span {
   padding-right: 48px;
+}
+
+
+/* ---------- Hero label: same style as the other section labels ---------- */
+.hero-label {
+  grid-column: 1 / -1;
+  margin: 64px 0 0;
+}
+@media (max-width: 700px) {
+  .hero-label { margin-top: 48px; }
 }
