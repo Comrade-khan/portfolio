@@ -815,3 +815,102 @@ section.block,
   padding-left: 32px;
   padding-right: 32px;
 }
+
+
+/* ==========================================================
+   SKILLS SECTION (Dark Luxury redesign)
+   A numbered list instead of small round chips.
+   ========================================================== */
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: start;
+}
+
+/* Left column: heading and one short line, stays in view while you scroll the list */
+.skills-head {
+  grid-column: 1 / 5;
+  position: sticky;
+  top: 110px;
+}
+.skills-head h2 {
+  margin: 0 0 28px;
+  font-size: clamp(2.6rem, 5.5vw, 4.6rem);
+  font-weight: 500;
+  letter-spacing: -.05em;
+  line-height: 1.05;
+}
+.skills-head p {
+  max-width: 300px;
+  color: var(--mute);
+  line-height: 1.75;
+}
+
+/* Right column: the list */
+.skills-list {
+  grid-column: 6 / 13;
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.skill {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+/* The teal line that draws itself under a row on hover */
+.skill::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .5s ease;
+}
+.skill:hover::after { transform: scaleX(1); }
+
+.skill-no {
+  color: var(--mute);
+  font-size: 12px;
+  letter-spacing: .16em;
+}
+.skill-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  font-weight: 500;
+  letter-spacing: -.03em;
+  transition: color .3s ease, transform .4s ease;
+}
+.skill:hover .skill-name {
+  color: var(--accent);
+  transform: translateX(14px);
+}
+.skill-arrow {
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity .3s ease, transform .4s ease;
+}
+.skill:hover .skill-arrow {
+  opacity: 1;
+  transform: none;
+}
+
+/* Phones and small tablets: one column */
+@media (max-width: 800px) {
+  .skills { display: block; }
+  .skills-head {
+    position: static;
+    margin-bottom: 40px;
+  }
+  .skill { padding: 20px 0; }
+}

@@ -31,9 +31,13 @@ function fillPage() {
   const skillTags = SITE.skills.map(function (s) { return '<span>' + s + '</span>'; }).join('');
   document.getElementById('marquee').innerHTML = skillTags + skillTags;
 
-  // Skill chips
-  document.getElementById('chips').innerHTML =
-    SITE.skills.map(function (s) { return '<span class="chip">' + s + '</span>'; }).join('');
+  // Skills list: a number and a name on every row (01, 02, 03 ...)
+  document.getElementById('skill-list').innerHTML = SITE.skills.map(function (s, i) {
+    const number = String(i + 1).padStart(2, '0');
+    return '<li class="skill"><span class="skill-no">' + number + '</span>' +
+      '<span class="skill-name">' + s + '</span>' +
+      '<span class="skill-arrow" aria-hidden="true">&rarr;</span></li>';
+  }).join('');
 
   // Project cards
   document.getElementById('rail').innerHTML = SITE.projects.map(function (p) {
@@ -109,9 +113,11 @@ function scrollEffects() {
   gsap.fromTo('.about .rv', { opacity: 0, y: 40 },
     { opacity: 1, y: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.about', start: 'top 80%' } });
 
-  // Skill chips pop in one by one
-  gsap.fromTo('.chip', { opacity: 0, scale: 0.6 },
-    { opacity: 1, scale: 1, duration: 0.6, stagger: 0.08, ease: 'back.out(1.7)', scrollTrigger: { trigger: '.chips', start: 'top 85%' } });
+  // Skills: rows rise in one after another, and the intro line fades up
+  gsap.fromTo('.skill', { opacity: 0, y: 28 },
+    { opacity: 1, y: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.skills-list', start: 'top 85%' } });
+  gsap.fromTo('.skills-head .rv', { opacity: 0, y: 24 },
+    { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '.skills-head', start: 'top 80%' } });
 
   // Projects slide sideways while you scroll down (computers only)
   gsap.matchMedia().add('(min-width: 900px)', function () {
@@ -147,8 +153,8 @@ function mouseEffects() {
   const cursorY = gsap.quickTo(cursor, 'y', { duration: 0.25, ease: 'power3' });
   addEventListener('mousemove', function (e) { cursorX(e.clientX); cursorY(e.clientY); });
 
-  // Cursor grows over links and chips
-  document.querySelectorAll('a, .chip').forEach(function (el) {
+  // Cursor grows over links and skill rows
+  document.querySelectorAll('a, .skill').forEach(function (el) {
     el.addEventListener('mouseenter', function () { cursor.classList.add('big'); });
     el.addEventListener('mouseleave', function () { cursor.classList.remove('big'); });
   });
