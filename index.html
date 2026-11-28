@@ -71,23 +71,37 @@
 
   <!-- ===== 6. ABOUT ===== -->
   <section class="block wrap" id="about">
-    <h2 class="rh"><span class="line"><span>About me</span></span></h2>
+    <div class="section-label rh"><span class="line"><span>02 / About</span></span></div>
+
     <div class="about">
-      <div class="photo" id="photo"></div>
-      <div class="rv">
-        <p data-fill="about"></p>
-        <div class="info">
-          <div>
-            <small>Education</small>
-            <b data-fill="education.title"></b>
-            <span class="years" data-fill="education.years"></span>
-          </div>
-          <div>
-            <small>Currently learning</small>
-            <b data-fill="learning"></b>
-          </div>
+
+      <!-- Portrait. The picture itself is set in js/content.js (photo: "images/...") -->
+      <figure class="portrait">
+        <div class="frame"><div class="photo" id="photo"></div></div>
+        <figcaption data-fill="name"></figcaption>
+      </figure>
+
+      <!-- Text and facts -->
+      <div class="about-text">
+        <h2 class="rh"><span class="line"><span>About me</span></span></h2>
+        <div class="rv">
+          <p class="lede" data-fill="about"></p>
+          <dl class="facts">
+            <div class="fact">
+              <dt>Education</dt>
+              <dd>
+                <b data-fill="education.title"></b>
+                <span data-fill="education.years"></span>
+              </dd>
+            </div>
+            <div class="fact">
+              <dt>Currently learning</dt>
+              <dd><b data-fill="learning"></b></dd>
+            </div>
+          </dl>
         </div>
       </div>
+
     </div>
   </section>
 

@@ -652,3 +652,166 @@ footer {
   color: var(--mute);
   font-size: 14px;
 }
+
+
+/* ==========================================================
+   ABOUT SECTION (Dark Luxury redesign)
+   These rules come last, so they replace the older About styles above.
+   ========================================================== */
+
+/* Small label above the section, like "02 / ABOUT" with a thin line */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 64px;
+  color: var(--mute);
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.section-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* Two columns: portrait on the left, text on the right */
+.about {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: start;
+}
+
+/* Portrait with a thin offset frame behind it */
+.portrait {
+  grid-column: 1 / 6;
+  margin-top: 56px;   /* pushes the photo lower than the text: asymmetric look */
+}
+.frame {
+  position: relative;
+}
+.frame::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  right: -18px;
+  bottom: -18px;
+  border: 1px solid rgba(140, 207, 190, .35);
+  z-index: 0;
+}
+.photo {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border: 0;
+  border-radius: 2px;
+  background: var(--card);
+  overflow: hidden;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  filter: grayscale(.25) contrast(1.05);
+  transition: filter .6s ease, transform 1.2s ease;
+}
+.portrait:hover .photo img {
+  filter: none;
+  transform: scale(1.04);
+}
+/* Soft dark fade at the bottom of the photo */
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(8, 10, 12, .55));
+  pointer-events: none;
+}
+.portrait figcaption {
+  margin-top: 44px;
+  color: var(--mute);
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+/* Text column */
+.about-text {
+  grid-column: 7 / 13;
+}
+.about-text h2 {
+  margin: 0 0 32px;
+  font-size: clamp(2.6rem, 5.5vw, 4.6rem);
+  font-weight: 500;
+  letter-spacing: -.05em;
+  line-height: 1.05;
+}
+.about-text .lede {
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  line-height: 1.75;
+  color: #C3CAC6;
+}
+
+/* Facts shown as thin-lined rows (not cards) */
+.facts {
+  margin-top: 48px;
+  border-top: 1px solid var(--line);
+}
+.fact {
+  display: grid;
+  grid-template-columns: minmax(120px, .4fr) 1fr;
+  gap: 24px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+.fact dt {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  line-height: 1.8;
+}
+.fact dd { margin: 0; }
+.fact b {
+  display: block;
+  font-weight: 500;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+.fact span {
+  display: block;
+  margin-top: 6px;
+  color: var(--mute);
+  font-size: .95rem;
+}
+
+/* Phones and small tablets: one column */
+@media (max-width: 800px) {
+  .section-label { margin-bottom: 40px; }
+  .about { display: block; }
+  .portrait {
+    max-width: 420px;
+    margin: 0 0 72px;
+  }
+  .fact {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+
+/* ---------- Alignment fix ----------
+   Older rules removed the left and right space of the sections, so on a phone
+   the text touched the screen edge and on a computer it did not line up with
+   the hero. This puts the 32px side space back. */
+section.block,
+.contact {
+  padding-left: 32px;
+  padding-right: 32px;
+}
