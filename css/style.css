@@ -1238,3 +1238,43 @@ section.block,
   .c-str { color: var(--text); }
   .c-num { color: var(--accent); }
 }
+
+
+/* ==========================================================
+   STICKY NAVIGATION
+   The menu stays at the top, gets a dark background after you scroll,
+   and the link of the section you are in turns teal.
+   ========================================================== */
+html { scroll-behavior: smooth; }
+.reduce { scroll-behavior: auto; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+/* Sections stop a little below the menu when you click a menu link */
+#about, #skills, #projects, #contact { scroll-margin-top: 70px; }
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8, 10, 12, 0);
+  transition: background .35s ease;
+}
+.site-nav.scrolled {
+  background: rgba(8, 10, 12, .94);
+}
+.site-nav nav {
+  padding: 20px 0 18px;
+}
+
+nav div a.active { color: var(--accent); }
+nav div a.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* On phones the menu has two rows, so it scrolls away with the page */
+@media (max-width: 700px) {
+  .site-nav { position: static; }
+  .site-nav nav { padding: 26px 0 22px; }
+}

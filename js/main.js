@@ -238,6 +238,37 @@ function loaderScreen() {
 
 
 
+/* ---------- Navigation: darkens when you scroll, highlights the current section ---------- */
+function navEffects() {
+  const nav = document.querySelector('.site-nav');
+  const links = Array.from(document.querySelectorAll('nav div a[href^="#"]'));
+  const sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  let waiting = false;
+
+  function update() {
+    waiting = false;
+    nav.classList.toggle('scrolled', window.scrollY > 10);
+
+    // The current section is the last one whose top has passed 40% of the screen height
+    let current = -1;
+    sections.forEach(function (section, i) {
+      if (section && section.getBoundingClientRect().top <= window.innerHeight * 0.4) { current = i; }
+    });
+    // At the very bottom of the page, the last section is current
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      current = sections.length - 1;
+    }
+    links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
+  }
+
+  addEventListener('scroll', function () {
+    if (!waiting) { waiting = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  addEventListener('resize', update);
+  update();
+}
+
+
 /* ---------- PART 3: Start everything ---------- */
 
 // Safety net: if anything goes wrong, show the page without animations
@@ -251,6 +282,7 @@ function showPageWithoutAnimations(error) {
 
 try {
   fillPage();
+  navEffects();
 
   // The page content should still work if an animation CDN cannot load.
   const hasAnimationLibraries =
