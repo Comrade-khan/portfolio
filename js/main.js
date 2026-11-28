@@ -60,11 +60,35 @@ function fillPage() {
 /* ---------- PART 2: Animations ---------- */
 
 // 2a. The first screen: name and text rise into view
+
+
 function heroIntro() {
-  gsap.timeline({ defaults: { ease: 'power4.out' } })
-    .fromTo('.hero .line>span', { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.12 })
-    .fromTo('.hero .fade', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.1 }, '-=0.6');
+  return gsap.timeline({
+    defaults: { ease: 'power4.out' }
+  })
+    .fromTo(
+      '.hero .line > span',
+      { yPercent: 110 },
+      {
+        yPercent: 0,
+        duration: 1.1,
+        stagger: 0.12
+      }
+    )
+    .fromTo(
+      '.hero .fade',
+      { opacity: 0, y: 20 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        stagger: 0.1
+      },
+      '-=0.6'
+    );
 }
+
+
 
 // 2b. Animations that happen while scrolling
 function scrollEffects() {
@@ -156,17 +180,39 @@ function mouseEffects() {
 }
 
 // 2d. The counter screen at the very start
+
+
 function loaderScreen() {
   const counter = document.querySelector('.count');
   const progress = { value: 0 };
-  gsap.timeline({ onComplete: function () { document.querySelector('.loader').remove(); } })
+
+  const timeline = gsap.timeline({
+    onComplete: function () {
+      const loader = document.querySelector('.loader');
+
+      if (loader) {
+        loader.remove();
+      }
+    }
+  });
+
+  timeline
     .to(progress, {
-      value: 100, duration: 1.5, ease: 'power2.inOut',
-      onUpdate: function () { counter.textContent = Math.round(progress.value); }
+      value: 100,
+      duration: 1.5,
+      ease: 'power2.inOut',
+      onUpdate: function () {
+        counter.textContent = Math.round(progress.value);
+      }
     })
-    .to('.loader', { yPercent: -100, duration: 0.9, ease: 'power4.inOut' })
-    .add(heroIntro, '-=0.5');
+    .to('.loader', {
+      yPercent: -100,
+      duration: 0.9,
+      ease: 'power4.inOut'
+    })
+    .add(heroIntro(), '-=0.5');
 }
+
 
 
 /* ---------- PART 3: Start everything ---------- */
