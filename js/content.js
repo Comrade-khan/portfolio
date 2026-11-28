@@ -22,7 +22,7 @@ const SITE = {
   /* ---- Your photo ----
      1. Put your picture in the "images" folder, for example images/photo.jpg
      2. Change the line below to: photo: "images/photo.jpg",   */
-  photo: "images/image.png",
+  photo: "images/image.webp",
 
   /* ---- Skills (add or remove names, keep the commas) ---- */
   skills: ["HTML", "CSS", "JavaScript", "Python", "Django", "SQL", "Git and GitHub"],

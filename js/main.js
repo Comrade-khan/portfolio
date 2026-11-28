@@ -22,7 +22,7 @@ function fillPage() {
   // Photo: show the picture if you set one, otherwise a placeholder
   const photoBox = document.getElementById('photo');
   if (SITE.photo) {
-    photoBox.innerHTML = '<img src="' + SITE.photo + '" alt="' + SITE.name + '">';
+    photoBox.innerHTML = '<img src="' + SITE.photo + '" alt="' + SITE.name + '" width="900" height="900" loading="lazy" decoding="async">';
   } else {
     photoBox.textContent = '[Your photo]';
   }
