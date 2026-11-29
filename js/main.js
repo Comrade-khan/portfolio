@@ -10,6 +10,7 @@ const reduce = document.documentElement.classList.contains('reduce');
 /* ---------- PART 1: Fill the page with your content ---------- */
 function fillPage() {
   document.title = SITE.name + ' | ' + SITE.role;
+  document.getElementById('year').textContent = new Date().getFullYear();
 
   // Every tag with data-fill="something" gets its text from SITE
   document.querySelectorAll('[data-fill]').forEach(function (node) {

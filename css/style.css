@@ -1251,7 +1251,7 @@ html { scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
 }
 /* Sections stop a little below the menu when you click a menu link */
-#about, #skills, #projects, #contact { scroll-margin-top: 70px; }
+#top, #about, #skills, #projects, #contact { scroll-margin-top: 70px; }
 
 .site-nav {
   position: sticky;
@@ -1278,3 +1278,48 @@ nav div a.active::after {
   .site-nav { position: static; }
   .site-nav nav { padding: 26px 0 22px; }
 }
+
+
+/* ==========================================================
+   FINISHING TOUCHES: text selection, film grain, footer
+   ========================================================== */
+
+/* When you select text it turns teal */
+::selection {
+  background: var(--accent);
+  color: #080A0C;
+}
+
+/* A very light film grain over the whole page. It makes the flat black look
+   richer. It cannot be clicked and does not move. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  pointer-events: none;
+  opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Footer: thin line on top, copyright on the left, "Back to top" on the right */
+footer.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  text-align: left;
+  padding-top: 28px;
+  padding-bottom: 40px;
+  /* thin line drawn inside the side padding, so it lines up with the other sections */
+  background: linear-gradient(var(--line), var(--line)) 32px 0 / calc(100% - 64px) 1px no-repeat;
+  color: var(--mute);
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.to-top {
+  transition: color .25s ease;
+}
+.to-top:hover { color: var(--accent); }
