@@ -12,7 +12,7 @@ const SITE = {
   intro: "I build clean, reliable web applications with Python and Django, from the database to the screen.",
 
   /* ---- About section ---- */
-  about: "I am a [your degree] student at Islamia University of Bahawalpur, Bahawalnagar Campus, preparing for a career as a full stack web developer. I am building my skills in Python and Django, and I add my best projects here as I complete them.",
+  about: "I am a Software engineering student at Islamia University of Bahawalpur, Bahawalnagar Campus, preparing for a career as a full stack web developer. I am building my skills in Python and Django, and I add my best projects here as I complete them.",
   education: {
     title: "Software Engineering, Islamia University, Bahawalnagar",
     years: "8 semesters, expected graduation 2028"
@@ -28,7 +28,7 @@ const SITE = {
   skills: ["HTML", "CSS", "JavaScript", "Python", "Django", "SQL", "Git and GitHub"],
 
   /* ---- Contact ---- */
-  email: "your@email.com",
+  email: "omanadeveloper@gmail.com",
   links: [
     { label: "GitHub",   url: "https://github.com/Comrade-khan" },
     { label: "LinkedIn", url: "#" },  
