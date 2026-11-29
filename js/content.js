@@ -31,7 +31,7 @@ const SITE = {
   email: "omanadeveloper@gmail.com",
   links: [
     { label: "GitHub",   url: "https://github.com/Comrade-khan" },
-    { label: "LinkedIn", url: "https://www.linkedin.com/in/oman-khan-868b6038b?utm_source=share_via&utm_content=profile&utm_medium=member_android" },  
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/oman-khan-868b6038b" },  
     { label: "YouTube",  url: "#" }
   ],
 
