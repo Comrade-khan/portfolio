@@ -7,15 +7,15 @@
 const SITE = {
 
   /* ---- Basic details ---- */
-  name: "[MUHAMMAD OMAN]",
+  name: "MUHAMMAD OMAN",
   role: "Full Stack Web Developer",
   intro: "I build clean, reliable web applications with Python and Django, from the database to the screen.",
 
   /* ---- About section ---- */
   about: "I am a [your degree] student at Islamia University of Bahawalpur, Bahawalnagar Campus, preparing for a career as a full stack web developer. I am building my skills in Python and Django, and I add my best projects here as I complete them.",
   education: {
-    title: "[Your degree], Islamia University, Bahawalnagar",
-    years: "8 semesters, expected graduation [year]"
+    title: "Software Engineering, Islamia University, Bahawalnagar",
+    years: "8 semesters, expected graduation 2028"
   },
   learning: "Python, Django, databases, Git and GitHub",
 
@@ -30,8 +30,8 @@ const SITE = {
   /* ---- Contact ---- */
   email: "your@email.com",
   links: [
-    { label: "GitHub",   url: "#" },
-    { label: "LinkedIn", url: "#" },
+    { label: "GitHub",   url: "https://github.com/Comrade-khan" },
+    { label: "LinkedIn", url: "#" },  
     { label: "YouTube",  url: "#" }
   ],
 
