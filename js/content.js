@@ -45,7 +45,7 @@ const SITE = {
       tech: "Python, Django, PWA, HTML, CSS, JavaScript",
       demo: "#",
       code: "https://github.com/Comrade-khan/attendance-management-system",
-      image: "images/ams.png"
+      image: "images/ams.webp"
     },
     {
       name: "[Project 2 name]",
