@@ -48,18 +48,13 @@ const SITE = {
       image: "images/ams.webp"
     },
     {
-      name: "[Project 2 name]",
-      description: "[What it does in one line.]",
-      tech: "[Tech used]",
-      demo: "#",
-      code: "#"
+      name: "Developer Portfolio",
+      description: "My personal portfolio, built from scratch with plain HTML, CSS and JavaScript, animated with GSAP and hosted on GitHub Pages.",
+      tech: "HTML, CSS, JavaScript, GSAP",
+      demo: "https://comrade-khan.github.io/portfolio/",
+      code: "https://github.com/Comrade-khan/portfolio",
+      image: "images/portfolio.webp"
     },
-    {
-      name: "[Project 3 name]",
-      description: "[What it does in one line.]",
-      tech: "[Tech used]",
-      demo: "#",
-      code: "#"
-    }
+    
   ]
 };
