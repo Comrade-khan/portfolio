@@ -40,11 +40,12 @@ const SITE = {
      and paste it below. The newest project can go first. */
   projects: [
     {
-      name: "[Project 1 name]",
-      description: "[What it does in one line.]",
-      tech: "[Tech used]",
-      demo: "#",   // link to the live website
-      code: "#"    // link to the GitHub repository
+      name: "Attendance Management System",
+      description: "A Progressive Web App built with Django for managing university attendance across all 8 semesters, with separate dashboards for students, teachers and administrators.",
+      tech: "Python, Django, PWA, HTML, CSS, JavaScript",
+      demo: "#",
+      code: "https://github.com/Comrade-khan/attendance-management-system",
+      image: "images/ams.png"
     },
     {
       name: "[Project 2 name]",
