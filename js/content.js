@@ -55,6 +55,14 @@ const SITE = {
       code: "https://github.com/Comrade-khan/portfolio",
       image: "images/portfolio.webp"
     },
+    {
+      name: "Comrade Studio",
+      description: "A production-ready exam preparation platform where students can purchase access to entire subjects or individual MCQ tests to practice and prepare for exams.",
+      tech: "HTML5, CSS3, Vanilla JavaScript, Firebase Authentication, Cloud Firestore, Firebase Hosting",
+      demo: "https://comrade-studio.web.app",
+      code: "https://github.com/Comrade-khan/comrade-studio",
+      image: "images/comrade-studio-dark.webp"
+    },
     
   ]
 };
